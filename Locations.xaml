@@ -1,0 +1,48 @@
+<Page x:Class="projet_fleet_manager.LocationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Locations">
+	<Grid Margin="20">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<!-- FORMULAIRE -->
+		<Border Grid.Row="0" Background="White" CornerRadius="10" Padding="16" Margin="0,0,0,16"
+                BorderBrush="#E4E7EB" BorderThickness="1">
+			<StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+				<StackPanel Margin="0,0,12,0">
+					<TextBlock Text="VEHICULE" Style="{StaticResource TextLabel}"/>
+					<ComboBox x:Name="cbVehicles" Width="240"/>
+				</StackPanel>
+				<StackPanel Margin="0,0,12,0">
+					<TextBlock Text="DATE DE DEBUT" Style="{StaticResource TextLabel}"/>
+					<DatePicker x:Name="dpStart" Width="160"/>
+				</StackPanel>
+				<StackPanel Margin="0,0,16,0">
+					<TextBlock Text="DATE DE FIN" Style="{StaticResource TextLabel}"/>
+					<DatePicker x:Name="dpEnd" Width="160"/>
+				</StackPanel>
+				<Button x:Name="BtnLouer" Content="Louer" Width="110"
+                        Style="{StaticResource ButtonPrimary}" Click="BtnLouer_Click"/>
+			</StackPanel>
+		</Border>
+
+		<!-- DATAGRID -->
+		<Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="#E4E7EB" BorderThickness="1" Padding="2">
+			<DataGrid x:Name="dgMesLocations"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      BorderThickness="0">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="CLIENT" Binding="{Binding Client}" Width="*"/>
+					<DataGridTextColumn Header="VEHICULE" Binding="{Binding Vehicule}" Width="*"/>
+					<DataGridTextColumn Header="DEBUT" Binding="{Binding StartDate, StringFormat=\{0:dd/MM/yyyy\}}" Width="*"/>
+					<DataGridTextColumn Header="FIN" Binding="{Binding EndDate, StringFormat=\{0:dd/MM/yyyy\}}" Width="*"/>
+					<DataGridTextColumn Header="TOTAL" Binding="{Binding TotalAmount, StringFormat=\{0:N2\} €}" Width="*"/>
+				</DataGrid.Columns>
+			</DataGrid>
+		</Border>
+	</Grid>
+</Page>

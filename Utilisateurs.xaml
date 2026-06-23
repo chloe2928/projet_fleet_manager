@@ -1,0 +1,59 @@
+<Page x:Class="projet_fleet_manager.UtilisateursPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Utilisateurs">
+	<Grid Margin="20">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="300"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- FORMULAIRE -->
+		<Border Grid.Column="0" Background="White" CornerRadius="10" Padding="20" Margin="0,0,16,0"
+                BorderBrush="#E4E7EB" BorderThickness="1">
+			<StackPanel>
+				<TextBlock Text="NOM" Style="{StaticResource TextLabel}"/>
+				<TextBox x:Name="txtName" Margin="0,0,0,12"/>
+
+				<TextBlock Text="EMAIL" Style="{StaticResource TextLabel}"/>
+				<TextBox x:Name="txtEmail" Margin="0,0,0,12"/>
+
+				<TextBlock Text="ROLE" Style="{StaticResource TextLabel}"/>
+				<ComboBox x:Name="cbRole" SelectedIndex="0" Margin="0,0,0,12">
+					<ComboBoxItem Content="superadmin"/>
+					<ComboBoxItem Content="admin"/>
+					<ComboBoxItem Content="agent"/>
+					<ComboBoxItem Content="user"/>
+				</ComboBox>
+
+				<TextBlock Text="MOT DE PASSE" Style="{StaticResource TextLabel}"/>
+				<PasswordBox x:Name="txtPassword" Margin="0,0,0,20"/>
+
+				<Button x:Name="BtnAdd" Content="Ajouter" Margin="0,0,0,8"
+                        Style="{StaticResource ButtonPrimary}" Click="BtnAdd_Click"/>
+				<Button x:Name="BtnUpdate" Content="Modifier" Margin="0,0,0,8"
+                        Style="{StaticResource ButtonSecondary}" Click="BtnUpdate_Click"/>
+				<Button x:Name="BtnDelete" Content="Supprimer"
+                        Style="{StaticResource ButtonDanger}" Click="BtnDelete_Click"/>
+			</StackPanel>
+		</Border>
+
+		<!-- DATAGRID -->
+		<Border Grid.Column="1" Background="White" CornerRadius="10" BorderBrush="#E4E7EB" BorderThickness="1" Padding="2">
+			<DataGrid x:Name="dgUsers"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionChanged="dgUsers_SelectionChanged"
+                      BorderThickness="0">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="ID" Binding="{Binding id}" Width="60"/>
+					<DataGridTextColumn Header="NOM" Binding="{Binding name}" Width="*"/>
+					<DataGridTextColumn Header="EMAIL" Binding="{Binding email}" Width="*"/>
+					<DataGridTextColumn Header="ROLE" Binding="{Binding role}" Width="120"/>
+				</DataGrid.Columns>
+			</DataGrid>
+		</Border>
+	</Grid>
+</Page>
